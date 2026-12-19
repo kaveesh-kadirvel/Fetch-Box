@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <rect width="360" height="360" rx="34" fill="#A9DCE8"/>
+  <path d="M0 245c72-34 132-30 187 3s117 34 173-1v113H0z" fill="#A9BF99"/>
+  <circle cx="285" cy="76" r="34" fill="#F5D45B"/>
+  <path d="M84 237c-24-26-26-63-7-84 19-21 56-23 81-2l28 24 31-20c27-17 63-12 79 11 16 24 7 61-20 82l-60 47c-14 11-34 11-48 0z" fill="#40271D"/>
+  <circle cx="123" cy="187" r="6" fill="#FFF8E9"/>
+  <circle cx="246" cy="184" r="6" fill="#FFF8E9"/>
+  <path d="M171 231q15 12 31 0" fill="none" stroke="#FFF8E9" stroke-linecap="round" stroke-width="6"/>
+  <text x="180" y="329" fill="#40271D" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">GOOD DOG DAYS</text>
+</svg>

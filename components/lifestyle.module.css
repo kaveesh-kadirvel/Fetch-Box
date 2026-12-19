@@ -1,0 +1,135 @@
+.section {
+  padding: clamp(72px, 8.5vw, 118px) 0;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 84px);
+}
+
+.copy h2 {
+  margin: 16px 0 18px;
+  font-size: clamp(2.8rem, 5.2vw, 4.9rem);
+}
+
+.copy h2 span {
+  color: var(--coral);
+}
+
+.copy p {
+  max-width: 440px;
+  margin: 0 0 26px;
+  color: var(--muted-chocolate);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 52px;
+  padding: 0 24px;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--chocolate);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  box-shadow: 4px 5px 0 var(--chocolate);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.button:hover {
+  transform: translate(-2px, -2px);
+  background: var(--yellow);
+}
+
+.scene {
+  position: relative;
+  padding: 20px 18px 38px;
+}
+
+.sceneShape {
+  position: absolute;
+  inset: 0 8% 12% 0;
+  border-radius: 42% 58% 48% 52% / 54% 40% 60% 46%;
+  background: var(--lavender);
+  z-index: 0;
+}
+
+.photoWrap {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.1;
+  border: 2.5px solid var(--chocolate);
+  border-radius: 32px;
+  box-shadow: 8px 10px 0 var(--chocolate);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+.sticker {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: 88px;
+  aspect-ratio: 1;
+  place-content: center;
+  border: 2px solid var(--chocolate);
+  border-radius: 50%;
+  font-family: var(--font-script);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  box-shadow: 3px 4px 0 var(--chocolate);
+}
+
+.stickerOne {
+  top: 4px;
+  right: 8px;
+  background: var(--yellow);
+  transform: rotate(9deg);
+}
+
+.stickerTwo {
+  bottom: 22px;
+  left: 4px;
+  background: var(--coral);
+  color: var(--paper);
+  transform: rotate(-8deg);
+}
+
+.caption {
+  position: absolute;
+  right: 28px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 7px 14px;
+  border: 1.5px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: var(--font-script);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

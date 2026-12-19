@@ -1,0 +1,115 @@
+.section {
+  padding: clamp(58px, 7.5vw, 96px) 0;
+  background: var(--sky);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.copy h2 {
+  margin: 18px 0;
+  font-size: clamp(2.8rem, 5.2vw, 4.8rem);
+}
+
+.copy h2 span {
+  color: var(--paper);
+  text-shadow: 2px 3px 0 var(--chocolate);
+}
+
+.copy p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--chocolate);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.link {
+  display: inline-flex;
+  min-height: 52px;
+  margin-top: 26px;
+  padding: 0 24px;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 4px 5px 0 var(--chocolate);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.link:hover {
+  transform: translate(-2px, -2px);
+  background: var(--coral);
+  color: var(--paper);
+}
+
+.photoStage {
+  position: relative;
+  padding: 0 20px 28px 0;
+}
+
+.primaryFrame {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 2.5px solid var(--chocolate);
+  border-radius: 30px;
+  background: var(--cream);
+  box-shadow: 7px 9px 0 var(--chocolate);
+}
+
+.miniFrame {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(130px, 26%, 185px);
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  border: 2.5px solid var(--chocolate);
+  border-radius: 22px;
+  background: var(--yellow);
+  box-shadow: 5px 6px 0 var(--chocolate);
+  transform: rotate(3deg);
+}
+
+.stageImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.sticker {
+  position: absolute;
+  top: -14px;
+  right: 12px;
+  padding: 10px 18px;
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-family: var(--font-script);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  box-shadow: 3px 4px 0 var(--chocolate);
+  transform: rotate(5deg);
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .miniFrame {
+    width: 120px;
+  }
+}

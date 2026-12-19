@@ -1,0 +1,30 @@
+:global(.rb-silk-silk-container) {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+:global(.rb-silk-silk-canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:global(.rb-silk-silk-fallback) {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse at 30% 35%, rgb(255 255 255 / 54%), transparent 34%),
+    radial-gradient(ellipse at 70% 62%, rgb(217 201 237 / 76%), transparent 40%),
+    linear-gradient(135deg, #F5D45B, #F39A54 42%, #F47F70);
+  filter: blur(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.rb-silk-silk-fallback) {
+    animation: none;
+  }
+}

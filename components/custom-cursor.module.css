@@ -1,0 +1,62 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 36px;
+  height: 36px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transition:
+    transform 120ms ease,
+    opacity 80ms ease;
+}
+
+.arrowSvg {
+  width: 36px;
+  height: 36px;
+  margin-left: -6px;
+  margin-top: -4px;
+  opacity: 1;
+}
+
+.gloveSvg {
+  width: 44px;
+  height: 44px;
+  margin-left: -15px;
+  margin-top: -4px;
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.cursor[data-glove="true"] .arrowSvg {
+  opacity: 0;
+}
+
+.cursor[data-glove="true"] .gloveSvg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cursor[data-pressed="true"] .arrowSvg,
+.cursor[data-pressed="true"] .gloveSvg {
+  transform: scale(0.86);
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+}

@@ -1,0 +1,15 @@
+.accentBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9990;
+  height: 4px;
+  opacity: 0;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.stage {
+  min-height: 60vh;
+}

@@ -1,0 +1,243 @@
+.footer {
+  overflow: hidden;
+  padding: clamp(58px, 8vw, 104px) 0 28px;
+  border-top: 2px solid var(--chocolate);
+  background:
+    radial-gradient(circle at 90% 10%, rgb(244 127 112 / 14%) 0%, transparent 40%),
+    var(--chocolate);
+  color: var(--paper);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  align-items: start;
+  gap: clamp(36px, 6vw, 72px);
+  padding-bottom: 48px;
+}
+
+.logoLink {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  border: 2px solid var(--yellow);
+  border-radius: 999px;
+  background: var(--cream);
+  box-shadow: 4px 5px 0 var(--coral);
+}
+
+.logo {
+  width: 138px;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.05);
+}
+
+.kicker {
+  display: block;
+  color: var(--yellow);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.signoff {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+}
+
+.tamil {
+  margin: 16px 0 0;
+  color: var(--sky);
+  font-family: var(--font-script);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.colTitle {
+  margin: 0 0 16px;
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.linkList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 11px;
+  list-style: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.linkList a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: rgb(255 248 233 / 90%);
+  transition: color 160ms ease;
+}
+
+.linkList a:hover {
+  color: var(--yellow);
+}
+
+.soonPill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lavender);
+  color: var(--chocolate);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.promiseBadges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgb(255 248 233 / 86%);
+}
+
+.stickers {
+  position: relative;
+  width: 210px;
+  height: 135px;
+  margin-top: 18px;
+}
+
+.stickers span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--chocolate);
+  color: var(--chocolate);
+}
+
+.stickerHeart {
+  top: 8px;
+  left: 0;
+  width: 72px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--coral);
+  font-size: 1.65rem;
+  transform: rotate(-12deg);
+  animation: floatSlow 3.4s ease-in-out infinite alternate;
+}
+
+.stickerWoof {
+  top: 32px;
+  left: 78px;
+  width: 96px;
+  height: 58px;
+  border-radius: 999px;
+  background: var(--sky);
+  font-family: var(--font-script);
+  font-size: 1.45rem;
+  font-weight: 700;
+  transform: rotate(8deg);
+  animation: floatSlow 2.9s ease-in-out 0.3s infinite alternate;
+}
+
+.stickerSpark {
+  top: 76px;
+  left: 36px;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--yellow);
+  font-size: 1.45rem;
+  transform: rotate(7deg);
+}
+
+@keyframes floatSlow {
+  from {
+    transform: translateY(0) rotate(-6deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(6deg);
+  }
+}
+
+.inner {
+  display: flex;
+  min-height: 48px;
+  padding-top: 22px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-top: 1px solid rgb(255 248 233 / 20%);
+}
+
+.wordmarkLink {
+  display: inline-flex;
+  align-items: center;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+}
+
+.wordmarkText {
+  display: inline-flex;
+}
+
+.note {
+  margin: 0;
+  color: rgb(255 248 233 / 70%);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.copyright {
+  margin: 0;
+  color: #decfc2;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .top {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .stickers {
+    display: none;
+  }
+}

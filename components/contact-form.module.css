@@ -1,0 +1,127 @@
+.section {
+  padding: clamp(64px, 8vw, 108px) 0;
+  background: var(--coral);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: start;
+  gap: clamp(36px, 6vw, 84px);
+}
+
+.aside h2 {
+  margin: 18px 0;
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+}
+
+.aside h2 span {
+  color: var(--paper);
+  text-shadow: 2px 3px 0 var(--chocolate);
+}
+
+.aside p {
+  max-width: 410px;
+  color: var(--chocolate);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.photoCard {
+  margin-top: 26px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  max-width: 420px;
+  border: 2.5px solid var(--chocolate);
+  border-radius: 26px;
+  background: var(--cream);
+  box-shadow: 6px 8px 0 var(--chocolate);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+.form {
+  display: grid;
+  padding: clamp(26px, 4vw, 42px);
+  gap: 20px;
+  border: 2.5px solid var(--chocolate);
+  border-radius: 28px;
+  background: var(--cream);
+  box-shadow: 7px 9px 0 var(--chocolate);
+}
+
+.form label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1.5px solid rgb(64 39 29 / 32%);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--chocolate);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.form input:focus-visible,
+.form textarea:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.form button {
+  min-height: 52px;
+  padding-inline: 22px;
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--chocolate);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 4px 5px 0 var(--chocolate);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.form button:hover {
+  transform: translate(-2px, -2px);
+  background: var(--sky);
+}
+
+.form button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--muted-chocolate);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 820px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+}

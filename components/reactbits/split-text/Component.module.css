@@ -1,0 +1,4 @@
+:global(.rb-split-text-split-parent) { display: inline-block; white-space: normal; word-wrap: break-word; }
+:global(.rb-split-text-split-line) { display: block; }
+:global(.rb-split-text-split-word) { display: inline-block; }
+:global(.rb-split-text-split-char) { display: inline-block; }

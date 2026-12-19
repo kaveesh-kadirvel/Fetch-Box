@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light;
+  --cream: #fff8e9;
+  --paper: #fff8e9;
+  --chocolate: #40271d;
+  --muted-chocolate: #6b5142;
+  --coral: #f47f70;
+  --lavender: #c9b3e8;
+  --sky: #a9dce8;
+  --yellow: #f5d45b;
+  --sage: #a9bf99;
+  --tangerine: #f39a54;
+  --forest: #173527;
+  --midnight: #132238;
+  --font-display: "Bricolage Grotesque", "Arial Rounded MT Bold", "Trebuchet MS",
+    sans-serif;
+  --font-body: "Plus Jakarta Sans", "Trebuchet MS", Arial, sans-serif;
+  --font-script: "Caveat", "Comic Sans MS", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 84px;
+  background: var(--cream);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--cream);
+  color: var(--chocolate);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--lavender);
+  color: var(--chocolate);
+}
+
+.site-main {
+  min-height: 60vh;
+}
+
+.section-wrap {
+  width: min(100% - 48px, 1240px);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+}
+
+@media (max-width: 640px) {
+  .section-wrap {
+    width: min(100% - 32px, 1240px);
+  }
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.fb-custom-cursor,
+  html.fb-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,46 @@
+.link {
+  position: relative;
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(57 39 30 / 35%);
+  border-radius: 50%;
+  background: var(--paper);
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+
+.link:hover {
+  transform: translateY(-2px);
+  background: var(--lavender);
+}
+
+.active {
+  border-color: var(--chocolate);
+  background: var(--yellow);
+  box-shadow: 0 0 0 2px var(--coral);
+}
+
+.link svg {
+  width: 21px;
+  height: 21px;
+}
+
+.count {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  place-items: center;
+  border: 1px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--coral);
+  font-size: 0.62rem;
+  font-weight: 800;
+}

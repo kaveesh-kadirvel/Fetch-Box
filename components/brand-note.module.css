@@ -1,0 +1,37 @@
+.section {
+  padding: clamp(72px, 9vw, 118px) 24px;
+  background: var(--lavender);
+  text-align: center;
+}
+
+.note {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.heart {
+  display: inline-grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--coral);
+  font-size: 1.25rem;
+}
+
+.english {
+  margin: 18px 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4.1rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.tamil {
+  margin: 0;
+  font-family: var(--font-script), var(--font-body);
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.3;
+}

@@ -1,0 +1,201 @@
+.section {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 88px) 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(28px, 4vw, 48px);
+  background:
+    radial-gradient(circle at 20% 20%, rgb(245 212 91 / 38%) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgb(201 179 232 / 40%) 0%, transparent 48%),
+    var(--cream);
+  border-block: 2px solid var(--chocolate);
+}
+
+.topMeta,
+.bottomMeta {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tamilMeta {
+  font-family: var(--font-script);
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  color: var(--coral);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  min-height: 440px;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.trackWrap {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  width: 100%;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  padding-inline: 6vw;
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 11vw, 9.6rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  color: var(--chocolate);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.track i {
+  color: var(--coral);
+  font-style: normal;
+  font-size: 0.65em;
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--chocolate);
+}
+
+.photoCard {
+  position: absolute;
+  z-index: 1;
+  width: clamp(180px, 19vw, 255px);
+  padding: 8px 8px 12px;
+  border: 2px solid var(--chocolate);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: 6px 8px 0 var(--chocolate);
+  will-change: transform;
+}
+
+.cardLeft {
+  top: 0;
+  left: 7%;
+  background: var(--sky);
+  transform: rotate(-3deg);
+}
+
+.cardRight {
+  right: 8%;
+  bottom: 0;
+  background: var(--yellow);
+  transform: rotate(3deg);
+}
+
+.cardImg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1.5px solid var(--chocolate);
+  border-radius: 16px;
+}
+
+.photoCard span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.sticker {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  border: 2px solid var(--chocolate);
+  box-shadow: 4px 5px 0 var(--chocolate);
+  font-family: var(--font-script);
+  font-weight: 700;
+  text-align: center;
+  will-change: transform;
+}
+
+.stickerOne {
+  top: 14%;
+  right: 26%;
+  width: 96px;
+  height: 62px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--paper);
+  font-size: 1.55rem;
+  transform: rotate(10deg);
+}
+
+.stickerTwo {
+  bottom: 12%;
+  left: 24%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--chocolate);
+  font-size: 1.15rem;
+  line-height: 1.05;
+  transform: rotate(-8deg);
+}
+
+.bottomMeta {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-chocolate);
+}
+
+@media (max-width: 899px) {
+  .section {
+    min-height: auto;
+    gap: 28px;
+  }
+
+  .stage {
+    min-height: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 0 16px;
+  }
+
+  .trackWrap {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .track {
+    flex-wrap: wrap;
+    width: 100%;
+    padding-inline: 0;
+    font-size: clamp(2.2rem, 8.5vw, 3.4rem);
+    white-space: normal;
+    gap: 10px 16px;
+  }
+
+  .photoCard {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+
+  .sticker {
+    display: none;
+  }
+}

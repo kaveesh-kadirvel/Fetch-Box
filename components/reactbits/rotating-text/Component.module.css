@@ -1,0 +1,51 @@
+:global(.rb-rotating-text-text-rotate) {
+  display: flex;
+  flex-wrap: wrap;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+:global(.rb-rotating-text-text-rotate-sr-only) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:global(.rb-rotating-text-text-rotate-word) {
+  display: inline-flex;
+}
+
+:global(.rb-rotating-text-text-rotate-lines) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+:global(.rb-rotating-text-text-rotate-element) {
+  display: inline-block;
+}
+
+:global(.rb-rotating-text-text-rotate-space) {
+  white-space: pre;
+}
+
+:global(.rb-rotating-text-text-rotate-highlight) {
+  box-sizing: content-box;
+  flex-wrap: nowrap;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.1em 0.28em;
+  border-radius: 0.16em;
+}
+
+:global(.rb-rotating-text-text-rotate-highlight-content) {
+  display: flex;
+  flex-shrink: 0;
+  white-space: pre;
+}

@@ -1,0 +1,121 @@
+.section {
+  padding: clamp(70px, 8vw, 112px) 0;
+  background: var(--sage);
+}
+
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 38px;
+}
+
+.heading h2 {
+  margin: 16px 0 0;
+  font-size: clamp(2.7rem, 5.2vw, 4.8rem);
+}
+
+.heading h2 span {
+  color: var(--paper);
+  text-shadow: 2px 3px 0 var(--chocolate);
+}
+
+.lead {
+  max-width: 370px;
+  margin: 0;
+  color: var(--chocolate);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  min-height: 245px;
+  padding: clamp(24px, 3vw, 34px);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 2px solid var(--chocolate);
+  border-radius: 26px;
+  box-shadow: 5px 7px 0 var(--chocolate);
+  color: var(--chocolate);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.panel:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 9px 0 var(--chocolate);
+}
+
+.panelHead {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.coral {
+  background: var(--coral);
+}
+
+.sky {
+  background: var(--sky);
+}
+
+.yellow {
+  background: var(--yellow);
+}
+
+.number {
+  padding: 4px 11px;
+  border: 1.5px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--cream);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.panel h3 {
+  margin: 22px 0 10px;
+  font-size: clamp(1.85rem, 2.9vw, 2.65rem);
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.panel p {
+  margin: 0;
+  color: rgb(64 39 29 / 84%);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.spark {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    min-height: 190px;
+  }
+}

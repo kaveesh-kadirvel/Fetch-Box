@@ -1,0 +1,96 @@
+:global(.rb-orbit-images-orbit-container) {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(.rb-orbit-images-orbit-container)[data-draggable] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+:global(.rb-orbit-images-orbit-container)[data-dragging],
+:global(.rb-orbit-images-orbit-container)[data-dragging] * {
+  cursor: grabbing;
+}
+
+:global(.rb-orbit-images-orbit-path-svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+:global(.rb-orbit-images-orbit-item) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+:global(.rb-orbit-images-orbit-container)[data-intro] :global(.rb-orbit-images-orbit-item) {
+  opacity: 0;
+}
+
+:global(.rb-orbit-images-orbit-item)[data-clickable] {
+  cursor: pointer;
+}
+
+:global(.rb-orbit-images-orbit-item-inner) {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--orbit-radius, 0px);
+  box-shadow: 0 calc(var(--orbit-shadow, 0) * 16px) calc(var(--orbit-shadow, 0) * 36px)
+    rgba(0, 0, 0, calc(var(--orbit-shadow, 0) * 0.45));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:global(.rb-orbit-images-orbit-item):hover :global(.rb-orbit-images-orbit-item-inner),
+:global(.rb-orbit-images-orbit-item):focus-visible :global(.rb-orbit-images-orbit-item-inner) {
+  transform: scale(var(--orbit-hover-scale, 1));
+}
+
+:global(.rb-orbit-images-orbit-item):focus-visible {
+  outline: none;
+}
+
+:global(.rb-orbit-images-orbit-item):focus-visible :global(.rb-orbit-images-orbit-item-inner) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+:global(.rb-orbit-images-orbit-image) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+:global(.rb-orbit-images-orbit-center-content) {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+:global(.rb-orbit-images-orbit-center-content) > * {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.rb-orbit-images-orbit-item-inner) {
+    transition: none;
+  }
+}
