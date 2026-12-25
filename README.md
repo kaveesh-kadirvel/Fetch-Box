@@ -1,64 +1,212 @@
-# FetchBox
 
-The FetchBox storefront foundation, built with the Next.js App Router, React 19,
-TypeScript, GSAP, Lenis, and CSS modules.
+# FETCHBOX 🐾
+### A Little Box of Love for Your Best Friend.
 
-## Requirements
+FetchBox is a pet lifestyle brand focused on bringing together thoughtfully selected pet treats and accessories. Our goal is simple: make every pet's day a little happier.
 
-- Node.js 22 LTS (22.12 or newer)
+From freshly prepared chicken treats to everyday pet essentials, FetchBox is built around the love we share with our four-legged companions.
+
+---
+
+## 🐶 Explore FetchBox
+
+<!-- Replace this banner path with your actual homepage banner if needed. -->
+![FetchBox](public/assets/products/accessories/dog-beds/image-01.jpg)
+
+**Happy pets. Happy pet parents.**
+
+Explore our collection of pet treats and accessories, designed with care for the companions who make life better.
+
+---
+
+## ✨ What We Offer
+
+### 🦴 Freshly Prepared Pet Treats
+- Chicken strips
+- Chicken cubes
+- Whole quail treats
+- Quail portions
+
+Our treat range focuses on freshly cooked preparation, with no preservatives.
+
+### 🐕 Pet Accessories
+Explore a growing collection of everyday essentials:
+
+- Dog beds and blankets
+- Collars, leashes and harnesses
+- Interactive and chew toys
+- Plush, rope and squeaky toys
+- Bowls and feeding accessories
+- Clothing and travel accessories
+- Crates and carriers
+
+---
+
+## 🛍️ Featured Accessories
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="public/assets/products/accessories/dog-beds/image-01.jpg" width="220" alt="Dog beds"/>
+      <br/><strong>Dog Beds</strong>
+    </td>
+    <td align="center">
+      <img src="public/assets/products/accessories/dog-collars/image-01.jpg" width="220" alt="Dog collars"/>
+      <br/><strong>Dog Collars</strong>
+    </td>
+    <td align="center">
+      <img src="public/assets/products/accessories/dog-harnesses/image-01.jpg" width="220" alt="Dog harnesses"/>
+      <br/><strong>Dog Harnesses</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="public/assets/products/accessories/dog-toys-collection/image-01.jpg" width="220" alt="Dog toys"/>
+      <br/><strong>Dog Toys</strong>
+    </td>
+    <td align="center">
+      <img src="public/assets/products/accessories/dog-blankets-cushions/image-01.jpg" width="220" alt="Dog blankets"/>
+      <br/><strong>Blankets & Cushions</strong>
+    </td>
+    <td align="center">
+      <img src="public/assets/products/accessories/dog-leashes/image-01.jpg" width="220" alt="Dog leashes"/>
+      <br/><strong>Dog Leashes</strong>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 💻 Website Features
+
+- Mobile-first, responsive shopping experience
+- Premium, nature-inspired visual design
+- Dedicated product detail pages
+- Multi-image product galleries
+- Interactive image navigation and zoom
+- Accessory category browsing
+- Smooth animations and transitions
+- Responsive navigation and footer
+
+---
+
+## 🧰 Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | React framework |
+| React | User interface |
+| TypeScript | Type-safe development |
+| CSS Modules | Component styling |
+| GSAP | Animations |
+| Lenis | Smooth scrolling |
+| Vitest | Testing |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js 22 LTS
 - npm
+- Git
 
-The `.nvmrc` file selects Node 22, and the package engine range prevents using a
-different major version.
+### 1. Clone the repository
 
-## Getting started
+```bash
+git clone https://github.com/kaveesh-kadirvel/Fetch-Box.git
+```
 
-```powershell
+### 2. Navigate to the project
+
+```bash
+cd Fetch-Box
+```
+
+### 3. Install dependencies
+
+```bash
 npm install
+```
+
+### 4. Start the development server
+
+```bash
 npm run dev
 ```
 
-## Checks
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-```powershell
+---
+
+## 🧪 Development Checks
+
+Run the following commands before committing changes:
+
+```bash
 npm run typecheck
 npm test
 npm run build
 ```
 
-## Pages
+---
 
-- `/`
-- `/products` and `/products/chicken-strips`, `/products/chicken-cubes`
-- `/story`
-- `/why-fetchbox`
-- `/ingredients`
-- `/contact`
-- `/cart`
+## 📁 Project Structure
 
-The cart is a session-scoped preview only; it has no prices or checkout. The
-contact form does not send or store submissions until a delivery service is
-configured.
+```text
+Fetch-Box/
+├── app/
+│   ├── accessories/
+│   │   └── products/
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── accessories-section.tsx
+│   ├── accessory-detail.tsx
+│   └── product-gallery.tsx
+├── lib/
+│   └── accessories.ts
+├── public/
+│   └── assets/
+│       └── products/
+│           └── accessories/
+├── package.json
+└── README.md
+```
 
-## ReactBits preparation
+---
 
-The 15 prepared ReactBits effects are organized under `components/reactbits/`
-and exported from its index. They are used in live site sections, not exposed
-through a component showcase. Their original source documents remain in
-`fetchbox-reactbits/`.
+## 🎨 Brand Direction
 
-Original local SVG artwork in `public/reactbits/` is used for lifestyle
-illustrations. Silk, Flying Posters, and Sticker Peel use WebGL2 and fall back
-to static visuals when WebGL2 is unavailable.
+FetchBox uses a warm, nature-inspired visual identity built around:
 
-## Brand scope
+- Olive green
+- Cream
+- Beige
+- Warm yellow
 
-The initial catalog contains Chicken Strips and Chicken Cubes only. Product
-content is limited to the approved freshly cooked and dehydrated preparation
-and no-added-preservatives statements. Product pricing, nutrition, customer
-testimonials, and unverified contact details are intentionally not included.
-Ingredient sourcing details are not claimed until verified.
+The design aims to create a friendly, premium and welcoming experience for pet parents.
 
-Illustrations are original inline SVGs; no stock or watermarked product images
-are used. Section styling is kept in CSS modules, with shared design tokens in
-`app/globals.css`.
+---
+
+## ❤️ Our Philosophy
+
+We believe pets deserve more than just products. They deserve care, comfort and little moments of happiness every day.
+
+**FetchBox — Anbu kaatta vaartha venam… oru treat podhum!**
+
+---
+
+## 📬 Connect With Us
+
+**Brand:** FetchBox  
+**Website:** [Add your live website URL]  
+**Instagram:** [Add your Instagram URL]  
+**Email:** [Add your business email]
+
+---
+
+© FetchBox. All rights reserved.
