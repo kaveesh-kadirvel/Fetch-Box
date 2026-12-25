@@ -11,7 +11,7 @@ From freshly prepared chicken treats to everyday pet essentials, FetchBox is bui
 ## 🐶 Explore FetchBox
 
 <!-- Replace this banner path with your actual homepage banner if needed. -->
-![FetchBox](public/assets/products/accessories/dog-travel-accessories/image-01.jpg)
+![FetchBox](public/assets/products/accessories/dog-travel-accessories/image-01.png)
 
 **Happy pets. Happy pet parents.**
 
