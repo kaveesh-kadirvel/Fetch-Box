@@ -1,0 +1,43 @@
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.discounted {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--chocolate);
+}
+
+.original {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: rgb(64 39 29 / 58%);
+}
+
+.badge {
+  padding: 3px 9px;
+  border: 1.5px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--coral);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.pending {
+  margin: 12px 0 0;
+  padding: 4px 10px;
+  border: 1.5px dashed rgb(64 39 29 / 40%);
+  border-radius: 999px;
+  background: rgb(255 248 233 / 78%);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--chocolate);
+}

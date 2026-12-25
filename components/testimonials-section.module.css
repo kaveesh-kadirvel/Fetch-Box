@@ -1,0 +1,133 @@
+.section {
+  padding: clamp(58px, 7.5vw, 96px) 0;
+  background: var(--cream);
+  border-top: 2px solid var(--chocolate);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.header h2 {
+  margin: 14px 0 0;
+  font-size: clamp(2.4rem, 4.8vw, 4.3rem);
+}
+
+.header h2 span {
+  color: var(--coral);
+}
+
+.notice {
+  max-width: 380px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1.5px dashed rgb(64 39 29 / 45%);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--muted-chocolate);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cardWrap {
+  height: 100%;
+}
+
+.card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  border: 2px solid var(--chocolate);
+  border-radius: 26px;
+  box-shadow: 5px 7px 0 var(--chocolate);
+}
+
+.yellow { background: var(--yellow); }
+.sky { background: var(--sky); }
+.lavender { background: var(--lavender); }
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 2px solid var(--chocolate);
+  border-radius: 50%;
+  background: var(--paper);
+  font-size: 1.4rem;
+}
+
+.cardTop h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pet {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted-chocolate);
+}
+
+.quote {
+  margin: 18px 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--chocolate);
+}
+
+.cardFoot {
+  padding-top: 12px;
+  border-top: 1.5px solid rgb(64 39 29 / 20%);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border: 1.5px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .track {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(280px, 82%);
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+
+  .cardWrap {
+    scroll-snap-align: start;
+  }
+}

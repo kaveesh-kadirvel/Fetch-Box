@@ -77,12 +77,26 @@
   width: 100%;
 }
 
-.strips {
+.strips,
+.lavender {
   background: var(--lavender);
 }
 
-.cubes {
+.cubes,
+.yellow {
   background: var(--yellow);
+}
+
+.sky {
+  background: var(--sky);
+}
+
+.coral {
+  background: var(--coral);
+}
+
+.sage {
+  background: var(--sage);
 }
 
 .details h2 {

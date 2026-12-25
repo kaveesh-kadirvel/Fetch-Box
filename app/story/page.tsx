@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageIntro from "@/components/page-intro";
+import FoundersSection from "@/components/founders-section";
 import HorizontalStory from "@/components/horizontal-story";
 import Story from "@/components/story";
 import Lifestyle from "@/components/lifestyle";
@@ -8,7 +9,7 @@ import BrandNote from "@/components/brand-note";
 export const metadata: Metadata = {
   title: "Our Story | FetchBox",
   description:
-    "FetchBox is about the everyday love between you and your dog. A little treat, a lot of love.",
+    "Meet the FetchBox founders and explore the everyday love between you and your dog.",
 };
 
 export default function StoryPage() {
@@ -25,6 +26,7 @@ export default function StoryPage() {
           alt: "Dog sitting outdoors in warm golden-hour sunlight",
         }}
       />
+      <FoundersSection />
       <Story treatsHref="/products" tone="sky" />
       <HorizontalStory />
       <Lifestyle treatsHref="/products" />
@@ -32,3 +34,4 @@ export default function StoryPage() {
     </main>
   );
 }
+

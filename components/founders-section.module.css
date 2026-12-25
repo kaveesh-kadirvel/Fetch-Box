@@ -1,0 +1,149 @@
+.section {
+  padding: clamp(58px, 7.5vw, 102px) 0;
+  background: var(--sky);
+  border-top: 2px solid var(--chocolate);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.header h2 {
+  margin: 14px 0 0;
+  font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+}
+
+.header h2 span {
+  color: var(--paper);
+  text-shadow: 2px 3px 0 var(--chocolate);
+}
+
+.storyLink {
+  display: inline-flex;
+  min-height: 46px;
+  padding: 0 20px;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 3px 4px 0 var(--chocolate);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.cardWrap {
+  height: 100%;
+}
+
+.card {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 0.9fr 1.1fr;
+  overflow: hidden;
+  border: 2.5px solid var(--chocolate);
+  border-radius: 28px;
+  box-shadow: 6px 8px 0 var(--chocolate);
+}
+
+.sky {
+  background: var(--paper);
+}
+
+.coral {
+  background: var(--yellow);
+}
+
+.portraitWrap {
+  position: relative;
+  min-height: 290px;
+  border-right: 2px solid var(--chocolate);
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 26px;
+}
+
+.role {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+.info h3 {
+  margin: 10px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.bio {
+  margin: 0;
+  color: var(--chocolate);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.editNote {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 16px;
+  padding: 4px 11px;
+  border: 1.5px dashed rgb(64 39 29 / 45%);
+  border-radius: 999px;
+  background: rgb(255 248 233 / 75%);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+  }
+
+  .portraitWrap {
+    min-height: 300px;
+    aspect-ratio: 4 / 4.2;
+    border-right: 0;
+    border-bottom: 2px solid var(--chocolate);
+  }
+}

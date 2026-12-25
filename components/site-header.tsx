@@ -10,11 +10,12 @@ import styles from "./site-header.module.css";
 
 const FULLSCREEN_LINKS = [
   { num: "01", href: "/", label: "Home" },
-  { num: "02", href: "/products", label: "Shop Treats" },
-  { num: "03", href: "/story", label: "Our Story" },
-  { num: "04", href: "/why-fetchbox", label: "Why Fetch Box" },
-  { num: "05", href: "/ingredients", label: "Ingredients" },
+  { num: "02", href: "/products", label: "Food" },
+  { num: "03", href: "/accessories", label: "Accessories" },
+  { num: "04", href: "/story", label: "Our Story" },
+  { num: "05", href: "/why-fetchbox", label: "Why Fetch Box" },
   { num: "06", href: "/contact", label: "Contact" },
+  { num: "07", href: "/cart", label: "Cart" },
 ] as const;
 
 function getCurrentPageState(
@@ -146,7 +147,7 @@ export default function SiteHeader() {
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Main navigation">
-            {FULLSCREEN_LINKS.slice(1).map((item) => (
+            {FULLSCREEN_LINKS.slice(1, 6).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

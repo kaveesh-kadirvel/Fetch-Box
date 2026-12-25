@@ -1,35 +1,67 @@
 import { describe, expect, it } from "vitest";
+import { accessoryCategories } from "@/lib/accessories";
 import { isPurchasableTreat, products } from "@/lib/products";
 
-describe("treat catalog", () => {
-  it("contains all four FetchBox treats in order", () => {
-    expect(products.map(({ name }) => name)).toEqual([
-      "Chicken Strips",
-      "Chicken Cubes",
-      "Whole Quail Treats",
-      "Quail Portions",
+describe("FetchBox food catalog", () => {
+  it("includes the core treats and product-details.txt additions", () => {
+    expect(products.map(({ slug }) => slug)).toEqual([
+      "chicken-strips",
+      "chicken-cubes",
+      "yakies-puff-bites",
+      "dehydrated-chicken-neck",
+      "dehydrated-chicken-feet",
+      "dehydrated-chicken-blueberry",
+      "dehydrated-anchovies",
+      "whole-quail-treats",
+      "quail-portions",
     ]);
   });
 
-  it("marks only Chicken Strips and Chicken Cubes as available and purchasable", () => {
-    expect(products.map(({ slug, status }) => ({ slug, status }))).toEqual([
-      { slug: "chicken-strips", status: "available" },
-      { slug: "chicken-cubes", status: "available" },
-      { slug: "whole-quail-treats", status: "coming-soon" },
-      { slug: "quail-portions", status: "coming-soon" },
-    ]);
-
-    expect(isPurchasableTreat("chicken-strips")).toBe(true);
-    expect(isPurchasableTreat("chicken-cubes")).toBe(true);
-    expect(isPurchasableTreat("whole-quail-treats")).toBe(false);
-    expect(isPurchasableTreat("quail-portions")).toBe(false);
-  });
-
-  it("assigns valid product image paths and categories", () => {
+  it("marks every food product as out of stock and non-purchasable", () => {
     for (const product of products) {
-      expect(product.image).toMatch(/^\/assets\/products\/.+\.jpg$/);
-      expect(product.imageAlt.length).toBeGreaterThan(0);
-      expect(["chicken", "quail"]).toContain(product.category);
+      expect(product.stockStatus).toBe("out-of-stock");
+      expect(isPurchasableTreat(product.slug)).toBe(false);
+    }
+  });
+
+  it("carries verified Human Grade flags and valid pricing fields", () => {
+    const humanGradeSlugs = products
+      .filter((product) => product.humanGrade)
+      .map((product) => product.slug);
+
+    expect(humanGradeSlugs).toEqual([
+      "yakies-puff-bites",
+      "dehydrated-chicken-blueberry",
+      "dehydrated-anchovies",
+    ]);
+
+    for (const product of products) {
+      expect(typeof product.humanGrade).toBe("boolean");
+      if (product.pricing.originalPrice !== null) {
+        expect(product.pricing.discountedPrice).not.toBeNull();
+        expect(product.pricing.discountPercent).toBeGreaterThan(0);
+      }
+      if (product.image !== null) {
+        expect(product.image).toMatch(/^\/assets\/products\/.+\.jpg$/);
+      }
+    }
+  });
+});
+
+describe("FetchBox pet accessories categories", () => {
+  it("includes all six accessory categories with independent coming-soon status", () => {
+    expect(accessoryCategories.map(({ name }) => name)).toEqual([
+      "Dog Bedding",
+      "Walk Essentials",
+      "Dog Toys",
+      "Dog Clothing & Accessories",
+      "Dog Bowls & Dining",
+      "Dog Travel",
+    ]);
+
+    for (const category of accessoryCategories) {
+      expect(category.stockStatus).toBe("coming-soon");
+      expect(category.subcategories.length).toBeGreaterThan(0);
     }
   });
 });

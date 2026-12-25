@@ -4,25 +4,36 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import AddToCartButton from "@/components/add-to-cart-button";
+import ProductPricing from "@/components/product-pricing";
 import Reveal from "@/components/reveal";
 import { GlareHover, TiltedCard } from "@/components/reactbits";
 import { products } from "@/lib/products";
 import styles from "./treat-catalog.module.css";
 
-type FilterKey = "all" | "chicken" | "quail";
+type FilterKey =
+  | "all"
+  | "human-grade"
+  | "chicken-treats"
+  | "natural-chews"
+  | "specialty"
+  | "upcoming-quail";
 
 export default function TreatCatalog() {
   const [filter, setFilter] = useState<FilterKey>("all");
 
   const visibleProducts = products.filter((item) => {
     if (filter === "all") return true;
+    if (filter === "human-grade") return item.humanGrade;
+    if (filter === "specialty") {
+      return item.category === "cheese-treats" || item.category === "fish-treats";
+    }
     return item.category === filter;
   });
 
   return (
     <section className={styles.section}>
       <div className="section-wrap">
-        <div className={styles.categoryBar} role="tablist" aria-label="Filter treats by category">
+        <div className={styles.categoryBar} role="tablist" aria-label="Filter food products">
           <button
             type="button"
             role="tab"
@@ -30,61 +41,86 @@ export default function TreatCatalog() {
             className={`${styles.catPill} ${filter === "all" ? styles.catActive : ""}`}
             onClick={() => setFilter("all")}
           >
-            All Treats (4)
+            All Food ({products.length})
           </button>
           <button
             type="button"
             role="tab"
-            aria-selected={filter === "chicken"}
-            className={`${styles.catPill} ${filter === "chicken" ? styles.catActive : ""}`}
-            onClick={() => setFilter("chicken")}
+            aria-selected={filter === "human-grade"}
+            className={`${styles.catPill} ${filter === "human-grade" ? styles.catActive : ""}`}
+            onClick={() => setFilter("human-grade")}
           >
-            Initial · Chicken (2)
+            Human Grade ({products.filter((p) => p.humanGrade).length})
           </button>
           <button
             type="button"
             role="tab"
-            aria-selected={filter === "quail"}
-            className={`${styles.catPill} ${filter === "quail" ? styles.catActive : ""}`}
-            onClick={() => setFilter("quail")}
+            aria-selected={filter === "chicken-treats"}
+            className={`${styles.catPill} ${filter === "chicken-treats" ? styles.catActive : ""}`}
+            onClick={() => setFilter("chicken-treats")}
           >
-            Coming Soon · Quail (2)
+            Chicken Treats (3)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filter === "natural-chews"}
+            className={`${styles.catPill} ${filter === "natural-chews" ? styles.catActive : ""}`}
+            onClick={() => setFilter("natural-chews")}
+          >
+            Natural Chews (2)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filter === "specialty"}
+            className={`${styles.catPill} ${filter === "specialty" ? styles.catActive : ""}`}
+            onClick={() => setFilter("specialty")}
+          >
+            Cheese &amp; Fish (2)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filter === "upcoming-quail"}
+            className={`${styles.catPill} ${filter === "upcoming-quail" ? styles.catActive : ""}`}
+            onClick={() => setFilter("upcoming-quail")}
+          >
+            Upcoming Quail (2)
           </button>
         </div>
 
         <div className={styles.grid}>
-          {visibleProducts.map((product, index) => {
-            const isComingSoon = product.status === "coming-soon";
-            return (
-              <Reveal className={styles.reveal} delay={index * 0.08} key={product.slug}>
-                <GlareHover
-                  className={styles.glare}
-                  width="100%"
-                  height="100%"
-                  borderRadius="28px"
-                  borderColor="transparent"
-                  background="transparent"
-                  glareColor="#FFF8E9"
-                  glareOpacity={0.26}
-                  mode="hover"
-                >
-                  <article className={`${styles.card} ${styles[product.accent]}`}>
-                    <Link
-                      className={styles.art}
-                      href={`/products/${product.slug}`}
-                      aria-label={`Learn about ${product.name}`}
-                      data-cursor={isComingSoon ? "PREVIEW" : "VIEW"}
-                    >
-                      <div className={styles.badgeRow}>
-                        <span className={styles.number}>{product.number}</span>
-                        <span
-                          className={`${styles.statusBadge} ${
-                            isComingSoon ? styles.comingSoon : styles.available
-                          }`}
-                        >
-                          {isComingSoon ? "Coming Soon" : "Initial Treat"}
-                        </span>
+          {visibleProducts.map((product, index) => (
+            <Reveal className={styles.reveal} delay={index * 0.05} key={product.slug}>
+              <GlareHover
+                className={styles.glare}
+                width="100%"
+                height="100%"
+                borderRadius="28px"
+                borderColor="transparent"
+                background="transparent"
+                glareColor="#FFF8E9"
+                glareOpacity={0.26}
+                mode="hover"
+              >
+                <article className={`${styles.card} ${styles[product.accent]}`}>
+                  <Link
+                    className={styles.art}
+                    href={`/products/${product.slug}`}
+                    aria-label={`Learn about ${product.name}`}
+                    data-cursor="VIEW"
+                  >
+                    <div className={styles.badgeRow}>
+                      <span className={styles.number}>{product.number}</span>
+                      <div className={styles.pillGroup}>
+                        {product.humanGrade && (
+                          <span className={styles.humanBadge}>Human Grade</span>
+                        )}
+                        <span className={styles.statusBadge}>OUT OF STOCK</span>
                       </div>
+                    </div>
+                    {product.image ? (
                       <TiltedCard
                         className={styles.tilted}
                         containerHeight="100%"
@@ -107,41 +143,42 @@ export default function TreatCatalog() {
                           className={styles.productPhoto}
                         />
                       </TiltedCard>
-                    </Link>
-                    <div className={styles.details}>
-                      <span className="eyebrow">{product.kind}</span>
-                      <h2>
-                        <Link href={`/products/${product.slug}`}>{product.name}</Link>
-                      </h2>
-                      <p>{product.description}</p>
-                      {product.packPlanning && (
-                        <p className={styles.packPlan}>{product.packPlanning}</p>
-                      )}
-                      <p className={styles.preparation}>
-                        {isComingSoon
-                          ? "Under development · Conceptual visual"
-                          : "Freshly cooked & dehydrated · No added preservatives"}
-                      </p>
-                      <div className={styles.actions}>
-                        <Link
-                          className={styles.view}
-                          href={`/products/${product.slug}`}
-                        >
-                          View treat <span aria-hidden="true">↗</span>
-                        </Link>
-                        <AddToCartButton slug={product.slug} />
+                    ) : (
+                      <div className={styles.photoPending}>
+                        <span className={styles.pendingKicker}>{product.categoryLabel}</span>
+                        <strong>{product.name}</strong>
+                        <span className={styles.pendingPack}>{product.packSize}</span>
+                        <small>Product photo awaiting upload</small>
                       </div>
+                    )}
+                  </Link>
+                  <div className={styles.details}>
+                    <span className="eyebrow">{product.kind}</span>
+                    <h2>
+                      <Link href={`/products/${product.slug}`}>{product.name}</Link>
+                    </h2>
+                    <p>{product.shortDescription}</p>
+                    <p className={styles.packPlan}>{product.packSize}</p>
+                    <ProductPricing pricing={product.pricing} />
+                    <div className={styles.actions}>
+                      <Link
+                        className={styles.view}
+                        href={`/products/${product.slug}`}
+                      >
+                        View details <span aria-hidden="true">↗</span>
+                      </Link>
+                      <AddToCartButton slug={product.slug} />
                     </div>
-                  </article>
-                </GlareHover>
-              </Reveal>
-            );
-          })}
+                  </div>
+                </article>
+              </GlareHover>
+            </Reveal>
+          ))}
         </div>
 
         <p className={styles.note}>
-          No added preservatives. Prices and confirmed commercial pack inventory
-          have not been published yet; cart is preview-only.
+          All FetchBox food products are currently marked OUT OF STOCK. Edit
+          pricing and stock fields in <code>lib/products.ts</code>.
         </p>
       </div>
     </section>

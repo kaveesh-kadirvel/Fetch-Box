@@ -36,14 +36,18 @@ export default function CartPreview() {
             return (
               <article className={styles.line} key={item.slug}>
                 <div className={`${styles.art} ${styles[treat.accent]}`}>
-                  <Image
-                    src={treat.image}
-                    alt={treat.imageAlt}
-                    width={240}
-                    height={240}
-                    sizes="180px"
-                    style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "14px" }}
-                  />
+                  {treat.image ? (
+                    <Image
+                      src={treat.image}
+                      alt={treat.imageAlt}
+                      width={240}
+                      height={240}
+                      sizes="180px"
+                      style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "14px" }}
+                    />
+                  ) : (
+                    <span>{treat.number}</span>
+                  )}
                 </div>
                 <div className={styles.details}>
                   <span className="eyebrow">{treat.kind}</span>

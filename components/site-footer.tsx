@@ -36,20 +36,21 @@ export default function SiteFooter() {
 
         <div className={styles.columns}>
           <div className={styles.col}>
-            <h2 className={styles.colTitle}>The Treats</h2>
+            <h2 className={styles.colTitle}>Food &amp; Accessories</h2>
             <ul className={styles.linkList}>
-              {products.map((product) => (
+              {products.slice(0, 4).map((product) => (
                 <li key={product.slug}>
                   <Link href={`/products/${product.slug}`}>
                     <span>{product.name}</span>
-                    {product.status === "coming-soon" && (
-                      <span className={styles.soonPill}>Coming Soon</span>
-                    )}
+                    <span className={styles.soonPill}>Out of Stock</span>
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/products">View All Treats →</Link>
+                <Link href="/products">All {products.length} Food Products →</Link>
+              </li>
+              <li>
+                <Link href="/accessories">Pet Accessories (6 Categories) →</Link>
               </li>
             </ul>
           </div>
@@ -110,7 +111,9 @@ export default function SiteFooter() {
         <p className={styles.note}>
           Freshly cooked &amp; dehydrated treats. Preview-only storefront.
         </p>
-        <span className={styles.copyright}>© {new Date().getFullYear()} FetchBox</span>
+        <span className={styles.copyright} suppressHydrationWarning>
+          © {new Date().getFullYear()} FetchBox
+        </span>
       </div>
     </footer>
   );
