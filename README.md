@@ -81,7 +81,7 @@ FetchBox features a growing range of pet accessories across multiple categories.
       <br/><strong>Dog Beds</strong>
     </td>
     <td align="center">
-      <img src="public/assets/products/accessories/dog-blankets-cushions/image-01.jpg" width="220" alt="Dog Blankets"/>
+      <img src="public/assets/products/accessories/dog-blankets-cushions/image-01.png" width="220" alt="Dog Blankets"/>
       <br/><strong>Blankets & Cushions</strong>
     </td>
     <td align="center">
