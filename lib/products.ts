@@ -29,6 +29,12 @@ export type ProductPricing = {
   note?: string;
 };
 
+export type ProductImage = {
+  src: string;
+  alt: string;
+  label: string;
+};
+
 export type Treat = {
   slug: TreatSlug;
   number: string;
@@ -47,6 +53,8 @@ export type Treat = {
   pricing: ProductPricing;
   image: string | null;
   imageAlt: string;
+  images: ProductImage[];
+  relatedSlugs: TreatSlug[];
   accent: "sky" | "yellow" | "lavender" | "coral" | "sage";
 };
 
@@ -83,6 +91,19 @@ export const products: Treat[] = [
     },
     image: "/assets/products/chicken-strips.jpg",
     imageAlt: "Studio photograph of dehydrated Chicken Strips",
+    images: [
+      {
+        src: "/assets/products/chicken-strips.jpg",
+        alt: "Studio photograph of dehydrated Chicken Strips",
+        label: "Studio View",
+      },
+    ],
+    relatedSlugs: [
+      "chicken-cubes",
+      "dehydrated-chicken-blueberry",
+      "dehydrated-chicken-neck",
+      "dehydrated-chicken-feet",
+    ],
     accent: "sky",
   },
   {
@@ -112,6 +133,19 @@ export const products: Treat[] = [
     },
     image: "/assets/products/chicken-cubes.jpg",
     imageAlt: "Studio photograph of bite-sized dehydrated Chicken Cubes",
+    images: [
+      {
+        src: "/assets/products/chicken-cubes.jpg",
+        alt: "Studio photograph of bite-sized dehydrated Chicken Cubes",
+        label: "Studio View",
+      },
+    ],
+    relatedSlugs: [
+      "chicken-strips",
+      "dehydrated-chicken-blueberry",
+      "yakies-puff-bites",
+      "dehydrated-chicken-neck",
+    ],
     accent: "yellow",
   },
   {
@@ -141,6 +175,13 @@ export const products: Treat[] = [
     },
     image: null,
     imageAlt: "Studio photograph of crunchy Yakies Puff Bites dog treats",
+    images: [],
+    relatedSlugs: [
+      "chicken-cubes",
+      "dehydrated-chicken-blueberry",
+      "dehydrated-anchovies",
+      "chicken-strips",
+    ],
     accent: "yellow",
   },
   {
@@ -170,6 +211,13 @@ export const products: Treat[] = [
     },
     image: null,
     imageAlt: "Studio photograph of Dehydrated Chicken Neck dog chews",
+    images: [],
+    relatedSlugs: [
+      "dehydrated-chicken-feet",
+      "chicken-strips",
+      "chicken-cubes",
+      "dehydrated-chicken-blueberry",
+    ],
     accent: "sage",
   },
   {
@@ -199,6 +247,13 @@ export const products: Treat[] = [
     },
     image: null,
     imageAlt: "Studio photograph of Dehydrated Chicken Feet dog chews",
+    images: [],
+    relatedSlugs: [
+      "dehydrated-chicken-neck",
+      "chicken-strips",
+      "chicken-cubes",
+      "dehydrated-anchovies",
+    ],
     accent: "sky",
   },
   {
@@ -228,6 +283,13 @@ export const products: Treat[] = [
     },
     image: null,
     imageAlt: "Studio photograph of Dehydrated Chicken and Blueberry dog treats",
+    images: [],
+    relatedSlugs: [
+      "chicken-strips",
+      "chicken-cubes",
+      "yakies-puff-bites",
+      "dehydrated-anchovies",
+    ],
     accent: "lavender",
   },
   {
@@ -257,6 +319,13 @@ export const products: Treat[] = [
     },
     image: null,
     imageAlt: "Studio photograph of Dehydrated Anchovies dog treats",
+    images: [],
+    relatedSlugs: [
+      "yakies-puff-bites",
+      "dehydrated-chicken-blueberry",
+      "chicken-cubes",
+      "dehydrated-chicken-feet",
+    ],
     accent: "coral",
   },
   {
@@ -286,6 +355,19 @@ export const products: Treat[] = [
     },
     image: "/assets/products/whole-quail-treats.jpg",
     imageAlt: "Conceptual studio photograph of Whole Quail Treats",
+    images: [
+      {
+        src: "/assets/products/whole-quail-treats.jpg",
+        alt: "Conceptual studio photograph of Whole Quail Treats",
+        label: "Conceptual Studio View",
+      },
+    ],
+    relatedSlugs: [
+      "quail-portions",
+      "dehydrated-chicken-neck",
+      "dehydrated-chicken-feet",
+      "chicken-strips",
+    ],
     accent: "lavender",
   },
   {
@@ -315,6 +397,19 @@ export const products: Treat[] = [
     },
     image: "/assets/products/quail-portions.jpg",
     imageAlt: "Conceptual studio photograph of Quail Portions",
+    images: [
+      {
+        src: "/assets/products/quail-portions.jpg",
+        alt: "Conceptual studio photograph of Quail Portions",
+        label: "Conceptual Studio View",
+      },
+    ],
+    relatedSlugs: [
+      "whole-quail-treats",
+      "chicken-cubes",
+      "chicken-strips",
+      "dehydrated-chicken-blueberry",
+    ],
     accent: "coral",
   },
 ];

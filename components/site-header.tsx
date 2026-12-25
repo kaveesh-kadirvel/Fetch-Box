@@ -137,7 +137,7 @@ export default function SiteHeader() {
             aria-current={pathname === "/" ? "page" : undefined}
           >
             <Image
-              src="/assets/logo/fetchbox-logo.jpg"
+              src="/assets/logo/fetchbox-logo.png"
               alt="FetchBox"
               width={148}
               height={99}
@@ -196,7 +196,7 @@ export default function SiteHeader() {
               aria-label="FetchBox home"
             >
               <Image
-                src="/assets/logo/fetchbox-logo.jpg"
+                src="/assets/logo/fetchbox-logo.png"
                 alt="FetchBox"
                 width={132}
                 height={88}
@@ -212,7 +212,7 @@ export default function SiteHeader() {
               aria-label="Close navigation menu"
               onClick={() => closeMenu(true)}
             >
-              <span aria-hidden="true">✕</span>
+              <span aria-hidden="true">×</span>
               <span className={styles.closeText}>Close</span>
             </button>
           </div>
@@ -260,3 +260,4 @@ export default function SiteHeader() {
     </>
   );
 }
+

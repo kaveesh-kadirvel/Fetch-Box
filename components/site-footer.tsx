@@ -16,7 +16,7 @@ export default function SiteFooter() {
         <div className={styles.brandBlock}>
           <Link href="/" className={styles.logoLink} aria-label="FetchBox home">
             <Image
-              src="/assets/logo/fetchbox-logo.jpg"
+              src="/assets/logo/fetchbox-logo.png"
               alt="FetchBox"
               width={168}
               height={112}

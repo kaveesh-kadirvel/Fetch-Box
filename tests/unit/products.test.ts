@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { accessoryCategories } from "@/lib/accessories";
+import {
+  accessoryCategories,
+  accessoryProducts,
+  getAccessoryBySlug,
+  getRelatedAccessories,
+} from "@/lib/accessories";
 import { isPurchasableTreat, products } from "@/lib/products";
 
 describe("FetchBox food catalog", () => {
@@ -62,6 +67,18 @@ describe("FetchBox pet accessories categories", () => {
     for (const category of accessoryCategories) {
       expect(category.stockStatus).toBe("coming-soon");
       expect(category.subcategories.length).toBeGreaterThan(0);
+      for (const sub of category.subcategories) {
+        expect(getAccessoryBySlug(sub.slug)).toBeDefined();
+      }
+    }
+  });
+
+  it("provides 20 individual accessory products with 4 non-self recommendations", () => {
+    expect(accessoryProducts).toHaveLength(20);
+    for (const product of accessoryProducts) {
+      const related = getRelatedAccessories(product, 4);
+      expect(related).toHaveLength(4);
+      expect(related.some((item) => item.slug === product.slug)).toBe(false);
     }
   });
 });

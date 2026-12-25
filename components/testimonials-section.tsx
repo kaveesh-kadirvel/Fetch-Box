@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "@/components/reveal";
 import { testimonials } from "@/lib/brand-content";
 import styles from "./testimonials-section.module.css";
@@ -16,8 +17,8 @@ export default function TestimonialsSection() {
             </h2>
           </Reveal>
           <p className={styles.notice}>
-            Placeholder review cards below are clearly marked and awaiting
-            founder-approved customer testimonials.
+            Sample preview testimonials shown below — replace with verified
+            customer reviews before launch.
           </p>
         </div>
 
@@ -26,8 +27,15 @@ export default function TestimonialsSection() {
             <Reveal key={item.id} delay={idx * 0.08} className={styles.cardWrap}>
               <article className={`${styles.card} ${styles[item.accent]}`}>
                 <div className={styles.cardTop}>
-                  <div className={styles.avatar} aria-hidden="true">
-                    🐾
+                  <div className={styles.avatar}>
+                    <Image
+                      src={item.avatar}
+                      alt={item.avatarAlt}
+                      width={120}
+                      height={120}
+                      sizes="56px"
+                      className={styles.avatarImg}
+                    />
                   </div>
                   <div>
                     <h3>{item.customerName}</h3>
@@ -36,10 +44,15 @@ export default function TestimonialsSection() {
                 </div>
                 <p className={styles.quote}>“{item.quote}”</p>
                 <div className={styles.cardFoot}>
+                  <span className={styles.stars} aria-label={`${item.rating ?? 5} out of 5 stars`}>
+                    {"★".repeat(item.rating ?? 5)}
+                  </span>
                   <span className={styles.badge}>
                     {item.status === "confirmed"
-                      ? `★ ${item.rating ?? 5}/5 Verified`
-                      : "Awaiting Founder Approval"}
+                      ? "Verified Review"
+                      : item.status === "mock"
+                        ? "Sample Review"
+                        : "Awaiting Approval"}
                   </span>
                 </div>
               </article>

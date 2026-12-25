@@ -1,39 +1,64 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./preloader.module.css";
 
-const SESSION_KEY = "fetchbox-initial-loaded";
-
 export default function Preloader() {
-  const [phase, setPhase] = useState<"idle" | "showing" | "exiting" | "done">("idle");
+  const [phase, setPhase] = useState<"showing" | "exiting" | "done">("showing");
+  const finishedRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const alreadyLoaded = window.sessionStorage.getItem(SESSION_KEY) === "1";
-
-    if (reduced || alreadyLoaded) {
+    if (reduced) {
+      finishedRef.current = true;
       setPhase("done");
       return;
     }
 
-    setPhase("showing");
-    const exitTimer = window.setTimeout(() => setPhase("exiting"), 680);
-    const doneTimer = window.setTimeout(() => {
-      window.sessionStorage.setItem(SESSION_KEY, "1");
+    if (finishedRef.current) {
       setPhase("done");
-    }, 1080);
+      return;
+    }
+
+    let cancelled = false;
+    let exitTimer = 0;
+    let doneTimer = 0;
+
+    const startExit = () => {
+      if (cancelled || finishedRef.current) return;
+      setPhase("exiting");
+      doneTimer = window.setTimeout(() => {
+        if (cancelled) return;
+        finishedRef.current = true;
+        setPhase("done");
+      }, 360);
+    };
+
+    const minDelay = new Promise<void>((resolve) => {
+      window.setTimeout(resolve, 560);
+    });
+
+    const fontsReady =
+      document.fonts?.ready?.catch(() => undefined) ?? Promise.resolve();
+
+    // Never wait longer than 1050ms even if fonts/network are slow
+    const hardCap = new Promise<void>((resolve) => {
+      exitTimer = window.setTimeout(resolve, 1050);
+    });
+
+    Promise.race([Promise.all([minDelay, fontsReady]), hardCap]).then(startExit);
 
     return () => {
+      cancelled = true;
       window.clearTimeout(exitTimer);
       window.clearTimeout(doneTimer);
     };
   }, []);
 
-  if (phase === "idle" || phase === "done") return null;
+  if (phase === "done") return null;
 
   return (
     <div
@@ -44,7 +69,7 @@ export default function Preloader() {
       <div className={styles.inner}>
         <div className={styles.logoWrap}>
           <Image
-            src="/assets/logo/fetchbox-logo.jpg"
+            src="/assets/logo/fetchbox-logo.png"
             alt="FetchBox"
             width={180}
             height={120}

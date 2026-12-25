@@ -27,8 +27,8 @@ export default function AccessoriesSection({
           </Reveal>
           <Reveal className={styles.aside} delay={0.08}>
             <p>
-              Six curated FetchBox accessory categories—coming soon as our
-              everyday essentials range expands.
+              Six curated FetchBox accessory categories—tap any item below to
+              preview its dedicated product page.
             </p>
             {showHeaderCta && (
               <Link className={styles.allBtn} href="/accessories">
@@ -41,7 +41,7 @@ export default function AccessoriesSection({
         <div className={styles.grid}>
           {accessoryCategories.map((cat, idx) => (
             <Reveal key={cat.slug} delay={idx * 0.06} className={styles.cardWrap}>
-              <article className={`${styles.card} ${styles[cat.accent]}`}>
+              <article id={cat.slug} className={`${styles.card} ${styles[cat.accent]}`}>
                 <div className={styles.media}>
                   <span className={styles.num}>{cat.number}</span>
                   <span className={styles.status}>Coming Soon</span>
@@ -57,9 +57,17 @@ export default function AccessoriesSection({
                 <div className={styles.body}>
                   <h3>{cat.name}</h3>
                   <p className={styles.tagline}>{cat.tagline}</p>
-                  <ul className={styles.subList}>
+                  <ul className={styles.subList} aria-label={`${cat.name} products`}>
                     {cat.subcategories.map((sub) => (
-                      <li key={sub}>{sub}</li>
+                      <li key={sub.slug}>
+                        <Link
+                          href={`/accessories/products/${sub.slug}`}
+                          className={styles.subLink}
+                        >
+                          <span>{sub.name}</span>
+                          <span aria-hidden="true">↗</span>
+                        </Link>
+                      </li>
                     ))}
                   </ul>
                 </div>
