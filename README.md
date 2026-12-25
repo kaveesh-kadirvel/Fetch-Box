@@ -85,17 +85,17 @@ FetchBox features a growing range of pet accessories across multiple categories.
       <br/><strong>Blankets & Cushions</strong>
     </td>
     <td align="center">
-      <img src="public/assets/products/accessories/dog-collars/image-01.jpg" width="220" alt="Dog Collars"/>
+      <img src="public/assets/products/accessories/dog-collars/image-01.png" width="220" alt="Dog Collars"/>
       <br/><strong>Collars</strong>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="public/assets/products/accessories/dog-leashes/image-01.jpg" width="220" alt="Dog Leashes"/>
+      <img src="public/assets/products/accessories/dog-leashes/image-01.png" width="220" alt="Dog Leashes"/>
       <br/><strong>Leashes</strong>
     </td>
     <td align="center">
-      <img src="public/assets/products/accessories/dog-harnesses/image-01.jpg" width="220" alt="Dog Harnesses"/>
+      <img src="public/assets/products/accessories/dog-harnesses/image-01.png" width="220" alt="Dog Harnesses"/>
       <br/><strong>Harnesses</strong>
     </td>
     <td align="center">
